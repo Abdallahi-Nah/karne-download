@@ -1,0 +1,99 @@
+import { useState, useEffect } from "react";
+
+const RELEASES_API = "https://api.github.com/repos/Abdallahi-Nah/karne-desktop-releases/releases/latest";
+
+function formatSize(bytes) {
+  if (!bytes) return "";
+  const mb = bytes / (1024 * 1024);
+  return `${mb.toFixed(0)} MB`;
+}
+
+function formatDate(iso) {
+  if (!iso) return "";
+  return new Date(iso).toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
+}
+
+export default function App() {
+  const [release, setRelease] = useState(null);
+  const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch(RELEASES_API)
+      .then((res) => {
+        if (!res.ok) throw new Error("network");
+        return res.json();
+      })
+      .then((data) => {
+        const exeAsset = (data.assets || []).find((a) => a.name.endsWith(".exe"));
+        setRelease({
+          version: data.tag_name?.replace(/^v/, "") || data.name,
+          publishedAt: data.published_at,
+          downloadUrl: exeAsset?.browser_download_url,
+          size: exeAsset?.size,
+          releasesPageUrl: data.html_url,
+        });
+      })
+      .catch(() => setError(true))
+      .finally(() => setLoading(false));
+  }, []);
+
+  return (
+    <div className="min-h-full bg-gradient-to-b from-karne-50 to-white flex flex-col">
+      <main className="flex-1 flex items-center justify-center px-4 py-16">
+        <div className="max-w-lg w-full text-center">
+          <img src="/icon.png" alt="الكرنة" className="w-24 h-24 mx-auto mb-6 rounded-3xl shadow-lg shadow-karne-600/20" />
+
+          <h1 className="text-4xl font-black text-gray-900 mb-3">الكرنة</h1>
+          <p className="text-gray-500 mb-10 leading-relaxed">
+            تطبيق نقطة البيع وإدارة المخزون لمحلات مواد التجميل
+          </p>
+
+          {loading && (
+            <div className="h-14 w-64 mx-auto rounded-2xl bg-gray-100 animate-pulse" />
+          )}
+
+          {!loading && error && (
+            <div>
+              <p className="text-red-600 text-sm mb-4">تعذّر التحقق من آخر إصدار حالياً</p>
+              <a
+                href="https://github.com/Abdallahi-Nah/karne-desktop-releases/releases/latest"
+                className="inline-flex items-center gap-2 bg-karne-600 hover:bg-karne-700 text-white font-bold px-8 py-4 rounded-2xl transition text-lg"
+              >
+                فتح صفحة الإصدارات
+              </a>
+            </div>
+          )}
+
+          {!loading && !error && release?.downloadUrl && (
+            <div>
+              <a
+                href={release.downloadUrl}
+                className="inline-flex items-center gap-3 bg-karne-600 hover:bg-karne-700 active:bg-karne-700 text-white font-bold px-10 py-5 rounded-2xl transition text-xl shadow-xl shadow-karne-600/30 hover:shadow-karne-600/40 hover:-translate-y-0.5"
+              >
+                <span>⬇</span>
+                <span>تحميل للويندوز</span>
+              </a>
+              <p className="text-gray-400 text-sm mt-5" dir="ltr">
+                v{release.version} · {formatSize(release.size)} · Windows 10/11 (64-bit)
+              </p>
+              {release.publishedAt && (
+                <p className="text-gray-300 text-xs mt-1">
+                  آخر تحديث: {formatDate(release.publishedAt)}
+                </p>
+              )}
+            </div>
+          )}
+
+          {!loading && !error && !release?.downloadUrl && (
+            <p className="text-gray-400 text-sm">لا يوجد إصدار متاح للتحميل حالياً</p>
+          )}
+        </div>
+      </main>
+
+      <footer className="text-center text-gray-300 text-xs pb-6">
+        العامر لبيع مواد التجميل
+      </footer>
+    </div>
+  );
+}

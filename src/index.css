@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+@theme {
+  --color-karne-50: #f5f3ff;
+  --color-karne-100: #ede9fe;
+  --color-karne-200: #ddd6fe;
+  --color-karne-300: #c4b5fd;
+  --color-karne-400: #a78bfa;
+  --color-karne-500: #8b5cf6;
+  --color-karne-600: #7c3aed;
+  --color-karne-700: #6d28d9;
+  --color-karne-800: #5b21b6;
+  --color-karne-900: #4c1d95;
+
+  --font-arabic: 'Tajawal', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-arabic);
+  direction: rtl;
+}
