@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 
 const RELEASES_API = "https://api.github.com/repos/Abdallahi-Nah/karne-desktop-releases/releases/latest";
+const MOBILE_RELEASES_API = "https://api.github.com/repos/Abdallahi-Nah/karne-mobile-releases/releases/latest";
 
 function formatSize(bytes) {
   if (!bytes) return "";
@@ -11,6 +12,45 @@ function formatSize(bytes) {
 function formatDate(iso) {
   if (!iso) return "";
   return new Date(iso).toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
+}
+
+// زر الأندرويد: لا يظهر ما لم يوجد إصدار فيه ملف APK
+function AndroidDownload() {
+  const [apk, setApk] = useState(null);
+
+  useEffect(() => {
+    fetch(MOBILE_RELEASES_API)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const asset = (data?.assets || []).find((a) => a.name.endsWith(".apk"));
+        if (!asset) return;
+        setApk({
+          version: data.tag_name?.replace(/^v/, "") || data.name,
+          publishedAt: data.published_at,
+          downloadUrl: asset.browser_download_url,
+          size: asset.size,
+        });
+      })
+      .catch(() => {});
+  }, []);
+
+  if (!apk) return null;
+
+  return (
+    <div className="mt-10">
+      <a
+        href={apk.downloadUrl}
+        className="inline-flex items-center gap-3 bg-white hover:bg-karne-50 text-karne-700 border-2 border-karne-600 font-bold px-10 py-4 rounded-2xl transition text-xl hover:-translate-y-0.5"
+      >
+        <span>⬇</span>
+        <span>تحميل للأندرويد</span>
+      </a>
+      <p className="text-gray-400 text-sm mt-4" dir="ltr">
+        v{apk.version} · {formatSize(apk.size)} · Android
+      </p>
+      {apk.publishedAt && <p className="text-gray-300 text-xs mt-1">آخر تحديث: {formatDate(apk.publishedAt)}</p>}
+    </div>
+  );
 }
 
 export default function App() {
@@ -88,6 +128,8 @@ export default function App() {
           {!loading && !error && !release?.downloadUrl && (
             <p className="text-gray-400 text-sm">لا يوجد إصدار متاح للتحميل حالياً</p>
           )}
+
+          <AndroidDownload />
         </div>
       </main>
 
