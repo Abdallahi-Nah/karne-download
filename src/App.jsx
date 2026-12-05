@@ -40,7 +40,7 @@ function AndroidDownload() {
     <div className="mt-10">
       <a
         href={apk.downloadUrl}
-        className="inline-flex items-center gap-3 bg-white hover:bg-karne-50 text-karne-700 border-2 border-karne-600 font-bold px-10 py-4 rounded-2xl transition text-xl hover:-translate-y-0.5"
+        className="inline-flex items-center gap-3 bg-green-600 hover:bg-green-700 active:bg-green-700 text-white font-bold px-10 py-5 rounded-2xl transition text-xl shadow-xl shadow-green-600/30 hover:-translate-y-0.5"
       >
         <span>⬇</span>
         <span>تحميل للأندرويد</span>
