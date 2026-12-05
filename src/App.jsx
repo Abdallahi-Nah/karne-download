@@ -82,9 +82,9 @@ export default function App() {
     <div className="min-h-full bg-gradient-to-b from-karne-50 to-white flex flex-col">
       <main className="flex-1 flex items-center justify-center px-4 py-16">
         <div className="max-w-lg w-full text-center">
-          <img src="/icon.png" alt="الكرنة" className="w-24 h-24 mx-auto mb-6 rounded-3xl shadow-lg shadow-karne-600/20" />
+          <img src="/icon.png" alt="الْڭوَّامْ" className="w-24 h-24 mx-auto mb-6 rounded-3xl shadow-lg shadow-karne-600/20" />
 
-          <h1 className="text-4xl font-black text-gray-900 mb-3">الكرنة</h1>
+          <h1 className="text-4xl font-black text-gray-900 mb-3">الْڭوَّامْ</h1>
           <p className="text-gray-500 mb-10 leading-relaxed">
             تطبيق نقطة البيع وإدارة المخزون لمحلات مواد التجميل
           </p>
