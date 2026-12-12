@@ -86,7 +86,7 @@ export default function App() {
 
           <h1 className="text-4xl font-black text-gray-900 mb-3">الْڭوَّامْ</h1>
           <p className="text-gray-500 mb-10 leading-relaxed">
-            تطبيق نقطة البيع وإدارة المخزون لمحلات مواد التجميل
+            تطبيق نقطة البيع وإدارة المخزون للمحلات التجارية
           </p>
 
           {loading && (
@@ -134,7 +134,7 @@ export default function App() {
       </main>
 
       <footer className="text-center text-gray-300 text-xs pb-6">
-        العامر لبيع مواد التجميل
+        الْڭوَّامْ
       </footer>
     </div>
   );
