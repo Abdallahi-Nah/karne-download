@@ -41,7 +41,7 @@ function AndroidDownload() {
     <div>
       <a
         href={apk.downloadUrl}
-        className="inline-flex items-center gap-3 bg-green-600 hover:bg-green-700 active:bg-green-700 text-white font-bold px-10 py-5 rounded-2xl transition text-xl shadow-xl shadow-green-600/30 hover:-translate-y-0.5"
+        className="inline-flex items-center justify-center gap-3 w-72 bg-green-600 hover:bg-green-700 active:bg-green-700 text-white font-bold px-6 py-5 rounded-2xl transition text-xl shadow-xl shadow-green-600/30 hover:-translate-y-0.5"
       >
         <span>⬇</span>
         <span>تحميل للأندرويد</span>
@@ -80,10 +80,10 @@ function BetaDownload() {
     <div>
       <a
         href={beta.downloadUrl}
-        className="inline-flex items-center gap-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold px-6 py-3 rounded-xl transition text-base"
+        className="inline-flex items-center justify-center gap-3 w-72 bg-amber-50 hover:bg-amber-100 text-amber-800 border-2 border-amber-300 font-bold px-6 py-5 rounded-2xl transition text-xl hover:-translate-y-0.5"
       >
         <span>🧪</span>
-        <span>تحميل النسخة التجريبية للويندوز</span>
+        <span className="whitespace-nowrap">تحميل نسخة تجريبية</span>
       </a>
       <p className="text-gray-400 text-xs mt-3" dir="ltr">
         Beta v{beta.version} · {formatSize(beta.size)} · Windows 10/11 (64-bit)
@@ -122,7 +122,7 @@ export default function App() {
   return (
     <div className="min-h-full bg-gradient-to-b from-karne-50 to-white flex flex-col">
       <main className="flex-1 flex items-center justify-center px-4 py-16">
-        <div className="max-w-4xl w-full text-center">
+        <div className="max-w-5xl w-full text-center">
           <img src="/icon.png" alt="الْڭوَّامْ" className="w-24 h-24 mx-auto mb-6 rounded-3xl shadow-lg shadow-karne-600/20" />
 
           <h1 className="text-4xl font-black text-gray-900 mb-3">الْڭوَّامْ</h1>
@@ -151,7 +151,7 @@ export default function App() {
             <div>
               <a
                 href={release.downloadUrl}
-                className="inline-flex items-center gap-3 bg-karne-600 hover:bg-karne-700 active:bg-karne-700 text-white font-bold px-10 py-5 rounded-2xl transition text-xl shadow-xl shadow-karne-600/30 hover:shadow-karne-600/40 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-3 w-72 bg-karne-600 hover:bg-karne-700 active:bg-karne-700 text-white font-bold px-6 py-5 rounded-2xl transition text-xl shadow-xl shadow-karne-600/30 hover:shadow-karne-600/40 hover:-translate-y-0.5"
               >
                 <span>⬇</span>
                 <span>تحميل للويندوز</span>
