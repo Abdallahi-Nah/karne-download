@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 
 const RELEASES_API = "https://api.github.com/repos/Abdallahi-Nah/karne-desktop-releases/releases/latest";
 const MOBILE_RELEASES_API = "https://api.github.com/repos/Abdallahi-Nah/karne-mobile-releases/releases/latest";
+const BETA_RELEASES_API = "https://api.github.com/repos/Abdallahi-Nah/karne-desktop-beta-releases/releases/latest";
 
 function formatSize(bytes) {
   if (!bytes) return "";
@@ -49,6 +50,46 @@ function AndroidDownload() {
         v{apk.version} · {formatSize(apk.size)} · Android
       </p>
       {apk.publishedAt && <p className="text-gray-300 text-xs mt-1">آخر تحديث: {formatDate(apk.publishedAt)}</p>}
+    </div>
+  );
+}
+
+// النسخة التجريبية (staging) للويندوز: زر صغير ومميَّز بتحذير حتى لا يختلط بالنسخة الحقيقية، ولا يظهر ما لم يوجد إصدار تجريبي
+function BetaDownload() {
+  const [beta, setBeta] = useState(null);
+
+  useEffect(() => {
+    fetch(BETA_RELEASES_API)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const asset = (data?.assets || []).find((a) => a.name.endsWith(".exe"));
+        if (!asset) return;
+        setBeta({
+          version: data.tag_name?.replace(/^v/, "") || data.name,
+          publishedAt: data.published_at,
+          downloadUrl: asset.browser_download_url,
+          size: asset.size,
+        });
+      })
+      .catch(() => {});
+  }, []);
+
+  if (!beta) return null;
+
+  return (
+    <div className="mt-12 pt-8 border-t border-dashed border-gray-200">
+      <a
+        href={beta.downloadUrl}
+        className="inline-flex items-center gap-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold px-6 py-3 rounded-xl transition text-base"
+      >
+        <span>🧪</span>
+        <span>تحميل النسخة التجريبية للويندوز</span>
+      </a>
+      <p className="text-gray-400 text-xs mt-3" dir="ltr">
+        Beta v{beta.version} · {formatSize(beta.size)} · Windows 10/11 (64-bit)
+      </p>
+      <p className="text-amber-700 text-xs mt-1">للاختبار فقط — لا تستعملها في البيع الفعلي ولا على أجهزة المحلات</p>
+      {beta.publishedAt && <p className="text-gray-300 text-xs mt-1">آخر تحديث: {formatDate(beta.publishedAt)}</p>}
     </div>
   );
 }
@@ -130,6 +171,7 @@ export default function App() {
           )}
 
           <AndroidDownload />
+          <BetaDownload />
         </div>
       </main>
 
