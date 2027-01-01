@@ -94,7 +94,39 @@ function BetaDownload() {
   );
 }
 
+// صفحة رابط QR الفاتورة (/i/<الرمز>): لا تعرض أى بيانات للفاتورة (خصوصية) — تدعو فقط لفتحها داخل التطبيق
+const INVOICE_CODE = /^\/i\/([0-9a-f]{44})\/?$/i;
+
+function InvoiceOpen({ code }) {
+  const deepLink = `elgawame://invoice/${code}`;
+  useEffect(() => {
+    // على الهاتف نحاول فتح التطبيق مباشرة؛ إن لم يكن مثبَّتاً تبقى الصفحة وتظهر التعليمات
+    if (/android|iphone|ipad/i.test(navigator.userAgent)) {
+      const t = setTimeout(() => { window.location.href = deepLink; }, 300);
+      return () => clearTimeout(t);
+    }
+  }, [deepLink]);
+  return (
+    <div dir="rtl" className="min-h-screen flex items-center justify-center p-6 bg-gray-50">
+      <div className="bg-white rounded-2xl shadow p-8 max-w-md w-full text-center">
+        <h1 className="text-xl font-bold text-gray-800 mb-2">فاتورة من الْڭوَّامْ</h1>
+        <p className="text-sm text-gray-500 mb-6">لحماية الخصوصية، تفاصيل الفاتورة لا تظهر هنا. افتحها داخل التطبيق بحساب المحل.</p>
+        <a href={deepLink} className="block w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-3 mb-3">
+          فتح الفاتورة فى تطبيق الهاتف
+        </a>
+        <p className="text-xs text-gray-500 mb-4">على الكمبيوتر: افتح EL-GAWAME ثم اضغط «مسح QR فاتورة» أو استعمل ماسح الباركود.</p>
+        <a href="/" className="text-sm text-emerald-700 underline">تحميل التطبيق</a>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
+  const m = typeof window !== "undefined" ? window.location.pathname.match(INVOICE_CODE) : null;
+  return m ? <InvoiceOpen code={m[1].toLowerCase()} /> : <DownloadPage />;
+}
+
+function DownloadPage() {
   const [release, setRelease] = useState(null);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
